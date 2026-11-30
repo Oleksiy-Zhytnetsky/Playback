@@ -14,8 +14,22 @@ let package = Package(
             targets: ["Playback"]
         )
     ],
+    dependencies: [
+        .package(
+            url: "https://github.com/SimplyDanny/SwiftLintPlugins",
+            from: "0.65.0"
+        )
+    ],
     targets: [
-        .target(name: "Playback"),
+        .target(
+            name: "Playback",
+            plugins: [
+                .plugin(
+                    name: "SwiftLintBuildToolPlugin",
+                    package: "SwiftLintPlugins"
+                )
+            ]
+        ),
         .testTarget(
             name: "PlaybackTests",
             dependencies: ["Playback"]

@@ -1,0 +1,11 @@
+included: [Sources, Tests]
+opt_in_rules:
+    - missing_docs 
+    - empty_count
+    - sorted_imports
+disabled_rules:
+    - trailing_whitespace
+line_length:
+  warning: 120
+missing_docs:
+  warning: [open, public]
